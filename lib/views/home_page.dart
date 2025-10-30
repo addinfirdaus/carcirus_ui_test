@@ -22,12 +22,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: _pages[_selectedIndex],
-      ),
+      body: SafeArea(child: _pages[_selectedIndex]),
 
       // ==== Bottom Navigation Bar ====
       bottomNavigationBar: BottomNavigationBar(
@@ -40,10 +37,7 @@ class _HomePageState extends State<HomePage> {
           setState(() => _selectedIndex = index);
         },
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.key),
-            label: 'Rent',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.key), label: 'Rent'),
           BottomNavigationBarItem(
             icon: Icon(Icons.directions_car),
             label: 'My Car',

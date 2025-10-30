@@ -35,173 +35,187 @@ class PickCarPage extends StatelessWidget {
 
     return WillPopScope(
       // Mencegat tombol back di device
-        onWillPop: () async {
-          // Arahkan ke halaman HomeContent
-          // Get.off(() => const HomePage());
-          Get.back();
+      onWillPop: () async {
+        // Arahkan ke halaman HomeContent
+        // Get.off(() => const HomePage());
+        Get.back();
+        Get.offAllNamed('/homepage');
 
-          return false; // cegah pop default
-        },
-    child: Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Pick a Car',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        return false; // cegah pop default
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text(
+            'Pick a Car',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          elevation: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () {
+              // Arahkan ke HomeContent juga
+              // Get.off(() => const HomePage());
+              Get.offAllNamed('/homepage');
+            },
+          ),
         ),
-        centerTitle: true,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            // Arahkan ke HomeContent juga
-            // Get.off(() => const HomePage());
-            Get.off(
-                    () => HomePage());
-          },
-        ),
-      ),
-      backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              itemCount: cars.length,
-              itemBuilder: (context, index) {
-                final car = cars[index];
+        backgroundColor: Colors.white,
+        body: Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                itemCount: cars.length,
+                itemBuilder: (context, index) {
+                  final car = cars[index];
 
-                return Obx(() {
-                  final isSelected = controller.selectedIndex.value == index;
+                  return Obx(() {
+                    final isSelected = controller.selectedIndex.value == index;
 
-                  return GestureDetector(
-                    onTap: () => controller.selectCar(index),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
-                      margin: const EdgeInsets.only(bottom: 16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(
-                          color: isSelected ? const Color(0xFF3DBC81) : Colors.grey.shade300,
-                          width: isSelected ? 2.5 : 1.0,
-                        ),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
+                    return GestureDetector(
+                      onTap: () => controller.selectCar(index),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        margin: const EdgeInsets.only(bottom: 16),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          border: Border.all(
+                            color: isSelected
+                                ? const Color(0xFF3DBC81)
+                                : Colors.grey.shade300,
+                            width: isSelected ? 2.5 : 1.0,
                           ),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          children: [
-                            Stack(
-                              alignment: Alignment.topRight,
-                              children: [
-                                Image.asset(car['image']!, height: 120, fit: BoxFit.contain),
-                                if (isSelected)
-                                  Container(
-                                    margin: const EdgeInsets.all(4),
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFF3DBC81),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    padding: const EdgeInsets.all(4),
-                                    child: const Icon(Icons.check, color: Colors.white, size: 16),
-                                  ),
-                              ],
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
                             ),
-                            const SizedBox(height: 8),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      car['name']!,
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
+                          ],
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            children: [
+                              Stack(
+                                alignment: Alignment.topRight,
+                                children: [
+                                  Image.asset(
+                                    car['image']!,
+                                    height: 120,
+                                    fit: BoxFit.contain,
+                                  ),
+                                  if (isSelected)
+                                    Container(
+                                      margin: const EdgeInsets.all(4),
+                                      decoration: const BoxDecoration(
+                                        color: Color(0xFF3DBC81),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      padding: const EdgeInsets.all(4),
+                                      child: const Icon(
+                                        Icons.check,
+                                        color: Colors.white,
+                                        size: 16,
                                       ),
                                     ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      car['model']!,
-                                      style: const TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                mainAxisAlignment:
+                                MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        car['name']!,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                RichText(
-                                  text: TextSpan(
-                                    text: '\$${car['price']}',
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.black,
-                                    ),
-                                    children: const [
-                                      TextSpan(
-                                        text: '/week',
-                                        style: TextStyle(
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        car['model']!,
+                                        style: const TextStyle(
                                           color: Colors.grey,
-                                          fontWeight: FontWeight.normal,
+                                          fontSize: 13,
                                         ),
                                       ),
                                     ],
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
+                                  RichText(
+                                    text: TextSpan(
+                                      text: '\$${car['price']}',
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                      ),
+                                      children: const [
+                                        TextSpan(
+                                          text: '/week',
+                                          style: TextStyle(
+                                            color: Colors.grey,
+                                            fontWeight: FontWeight.normal,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                });
-              },
+                    );
+                  });
+                },
+              ),
             ),
-          ),
 
-
-          // === BOOK NOW BUTTON ===
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.all(16),
-            child: Obx(
-                  () => ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: controller.selectedIndex.value == -1
-                      ? Colors.grey
-                      : const Color(0xFF3DBC81),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+            // === BOOK NOW BUTTON ===
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.all(16),
+              child: Obx(
+                    () => ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: controller.selectedIndex.value == -1
+                        ? Colors.grey
+                        : const Color(0xFF3DBC81),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                    onPressed: () {
-                      showBookingDialog(context);
-                    },
+                  onPressed: () {
+                    showBookingDialog(context);
+                  },
 
-                child: const Text(
-                  'Book Now',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
+                  child: const Text(
+                    'Book Now',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
         ),
+      ),
     );
   }
 }
